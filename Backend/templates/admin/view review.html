@@ -1,0 +1,40 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+       <style>
+        .table-hover th{
+            background-color: rgb(251, 159, 171);
+        }
+
+    </style>
+</head>
+
+<body>
+<table width="270" border="1" class="table table-hover">
+  <tr style="color: white">
+    <th width="28" scope="col">Sno</th>
+    <th width="40" scope="col">User</th>
+    <th width="40" scope="col">Doctor</th>
+
+    <th width="56" scope="col">Review</th>
+    <th width="118" scope="col">Review Date</th>
+    <th width="118" scope="col">Rating</th>
+  </tr>
+    {% for i in review %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>Name:{{ i.USER.name }}<br>Email:{{ i.USER.email }}<br>Phno:{{ i.USER.phno }}</td>
+    <td>Name:{{ i.DOCTOR.name }}<br>Email:{{ i.DOCTOR.email }}<br>Phno:{{ i.DOCTOR.phno }}</td>
+    <td>{{ i.review }}</td>
+    <td>&nbsp;{{ i.rdate }}</td>
+    <td>&nbsp;{{ i.rating }}</td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

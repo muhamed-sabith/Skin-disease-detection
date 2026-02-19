@@ -1,0 +1,42 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+        <style>
+        .table-hover th{
+            background-color: rgb(251, 159, 171);
+        }
+
+    </style>
+</head>
+
+
+<body>
+  <table width="200" border="1" class="table table-hover">
+    <tr style="color: white">
+      <th scope="col">Sno</th>
+      <th scope="col">Drname</th>
+      <th scope="col">Email</th>
+      <th scope="col">Phn no.</th>
+      <th scope="col">Address</th>
+      <th scope="col">Proof</th>
+      
+    </tr>
+      {% for i in doctor %}
+    <tr>
+      <td height="91">{{ forloop.counter }}</td>
+      <td>{{ i.name }}</td>
+      <td>{{ i.email }}</td>
+      <td>{{ i.phno }}</td>
+      <td>PIN:{{ i.pin }}<br>POST:{{ i.post }}<br>Place:{{ i.place }}</td>
+      <td><a href="{{ i.proof }}"><img src="/static/icons/ppdf.jpg" height="100" width="100" style="border-radius: 50px"> </a> </td>
+    </tr>
+      {% endfor %}
+     
+  </table>
+</body>
+</html>
+{% endblock %}

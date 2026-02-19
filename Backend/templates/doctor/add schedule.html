@@ -1,0 +1,56 @@
+{% extends 'doctor/index1.html' %}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+
+<script>
+  function setMinEndTime() {
+    const startTime = document.getElementById('textfield2').value;
+    const endTime = document.getElementById('textfield3');
+
+    if (startTime) {
+      endTime.min = startTime; // Set the ending time's minimum time to the starting time
+    } else {
+      endTime.min = ''; // If no starting time is selected, remove the minimum time
+    }
+  }
+</script>
+
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="/addschd_post">
+  <table width="200" class="table table-hover">
+    <tr>
+      <th scope="row">Date</th>
+      <td><label for="textfield"></label>
+      <input type="date" name="textfield" id="textfield" required min="{{ da }}" />
+    </tr>
+    <tr>
+      <th scope="row">Starting Time</th>
+      <td><label for="textfield2"></label>
+      <input type="time" name="textfield2" id="textfield2" required onchange="setMinEndTime()" /></td>
+    </tr>
+    <tr>
+      <th scope="row">Ending Time</th>
+      <td><label for="textfield3"></label>
+      <input type="time" name="textfield3" id="textfield3" required /></td>
+    </tr>
+      <tr>
+      <th scope="row">Token</th>
+      <td><label for="textfield4"></label>
+      <input type="number" name="textfield4" id="textfield4"  required /></td>
+    </tr>
+    <tr>
+        <th colspan="2" scope="row"><br><div align="center"><input type="submit" name="button" id="button" value="ADD " class="btn btn-primary" /></div></th>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
+
+{% endblock %}

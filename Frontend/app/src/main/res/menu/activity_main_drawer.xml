@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/id1"
+            android:icon="@drawable/user"
+            android:title="View Profile" />
+        <item
+            android:id="@+id/id2"
+            android:icon="@drawable/doctor"
+            android:title="View Doctor" />
+        <item
+            android:id="@+id/id3"
+            android:icon="@drawable/booking"
+            android:title="View Booking" />
+        <item
+            android:id="@+id/id4"
+            android:icon="@drawable/reply"
+            android:title="view reply" />
+        <item
+            android:id="@+id/id5"
+            android:icon="@drawable/reset_password"
+            android:title="Change Password" />
+
+        <item
+            android:id="@+id/id7"
+            android:icon="@drawable/photo"
+            android:title="Upload image" />
+        <item
+            android:id="@+id/id8"
+            android:icon="@drawable/result"
+            android:title="view result" />
+        <item
+            android:id="@+id/id6"
+            android:icon="@drawable/logout"
+            android:title="Logout" />
+    </group>
+</menu>

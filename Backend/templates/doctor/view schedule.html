@@ -1,0 +1,32 @@
+{% extends 'doctor/index1.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table width="200" class="table table-hover">
+  <tr>
+    <th scope="col">Sno</th>
+    <th scope="col">Date</th>
+    <th scope="col">Start Time</th>
+    <th scope="col">End Time</th>
+    <th scope="col">&nbsp;</th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.date }}</td>
+    <td>{{ i.starting_time }}</td>
+    <td>{{ i.ending_time }}</td>
+    <td><p><a href="/edit_schedule/{{ i.id }}" CLASS="btn btn-success" style="width: 110px">Edit</a></p>
+    <p><a href="/delete_schd/{{ i.id }}" onclick="return confirm('Are you sure ?')"  CLASS="btn btn-danger" style="width: 110px">Delete</a></p></td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

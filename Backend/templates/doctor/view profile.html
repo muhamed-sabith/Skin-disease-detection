@@ -1,0 +1,53 @@
+{% extends 'doctor/index1.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="post" enctype="multipart/form-data" name="form1" id="form1">
+  <table width="200" class="table table-hover">
+    <tr align="center">
+      <th scope="row">Name</th>
+      <td><label for="textfield"></label>
+     <input type="text" name="textfield2" id="textfield2" value="  {{ data.name }}" readonly/></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">Place</th>
+      <td><label for="textfield2"></label>
+      <input type="text" name="textfield2" id="textfield2" value="{{ data.place }}" readonly/></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">POST</th>
+      <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" id="textfield3"value="{{ data.post }}"readonly /></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">PIN</th>
+      <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" value="{{ data.pin }}"readonly/></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">E-mail</th>
+      <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5"value="{{ data.email }}"readonly /></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">Phno</th>
+      <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6"value="{{ data.phno }}"readonly /></td>
+    </tr>
+    <tr align="center">
+      <th scope="row">Proof</th>
+      <td ><label for="fileField"></label>
+          <a href="{{ data.proof }}"><img src="/static/icons/ppdf.jpg" height="100" width="100" style="border-radius: 50px"></a>
+    </td>
+      </tr>
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

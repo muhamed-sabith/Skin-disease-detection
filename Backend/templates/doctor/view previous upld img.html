@@ -1,0 +1,33 @@
+{% extends 'doctor/index1.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<table width="200" class="table table-hover">
+  <tr>
+    <th scope="col">Sno</th>
+    <th scope="col">Date</th>
+    <th scope="col">Name</th>
+    <th scope="col">Images</th>
+    <th scope="col">Result</th>
+    <th scope="col"></th>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.date }}</td>
+    <td>{{ i.USER.name }}</td>
+    <td><img src="{{ i.images }}" alt="" width="90" height="90"/></td>
+    <td>{{ i.result }}</td>
+    <td><a href="/send_suggestion/{{ i.id }}">send suggestion</a> </td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}
